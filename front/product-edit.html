@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Редактировать продукт — Админка</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container-fluid px-4">
+    <a href="index.html" class="navbar-brand fw-bold">Админка Choice</a>
+  </div>
+</nav>
+
+<div class="container" style="max-width: 820px;">
+
+  <div id="error-global" class="alert alert-danger d-none mb-4" role="alert"></div>
+
+  <!-- Секция продукта -->
+  <section class="card mb-4">
+    <div class="card-header">
+      <h2 class="h5 mb-0">Редактировать продукт</h2>
+    </div>
+    <div class="card-body">
+      <div id="product-error" class="alert alert-danger d-none" role="alert"></div>
+      <div id="product-success" class="alert alert-success d-none" role="alert"></div>
+
+      <form id="product-form" novalidate>
+        <div class="mb-3">
+          <label for="code" class="form-label">Код <span class="text-danger">*</span></label>
+          <input type="text" id="code" class="form-control" required />
+          <div class="invalid-feedback">Обязательное поле</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Название <span class="text-danger">*</span></label>
+          <input type="text" id="name" class="form-control" required />
+          <div class="invalid-feedback">Обязательное поле</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="rate" class="form-label">Рейтинг <span class="text-danger">*</span></label>
+          <input type="number" id="rate" class="form-control" step="any" required />
+          <div class="invalid-feedback">Введите числовое значение</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="product-comment" class="form-label">Комментарий к продукту</label>
+          <textarea id="product-comment" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="last_sync_at" class="form-label">Last Sync At <span class="text-muted">(Unix timestamp)</span></label>
+          <input type="number" id="last_sync_at" class="form-control" step="1" />
+        </div>
+
+        <div class="mb-4 form-check">
+          <input type="checkbox" id="is_moderated" class="form-check-input" />
+          <label for="is_moderated" class="form-check-label">Проверен</label>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+          <a href="index.html" class="btn btn-outline-secondary">Назад к списку</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Секция фотографий -->
+  <section class="card mb-4">
+    <div class="card-header">
+      <h2 class="h5 mb-0">Фотографии</h2>
+    </div>
+    <div class="card-body">
+      <div id="photos-error" class="alert alert-danger d-none" role="alert"></div>
+      <div id="photos-success" class="alert alert-success d-none" role="alert"></div>
+
+      <div id="photos-list" class="row row-cols-2 row-cols-md-3 g-3 mb-4"></div>
+
+      <hr />
+      <h3 class="h6 mb-3">Загрузить новую фотографию</h3>
+      <form id="photo-upload-form" novalidate>
+        <div class="mb-3">
+          <label for="photo-file" class="form-label">Файл <span class="text-danger">*</span></label>
+          <input type="file" id="photo-file" class="form-control" accept="image/*" required />
+          <div class="invalid-feedback">Выберите файл изображения</div>
+        </div>
+        <div class="mb-3 form-check">
+          <input type="checkbox" id="photo-is-main" class="form-check-input" />
+          <label for="photo-is-main" class="form-check-label">Главная фотография</label>
+        </div>
+        <button type="submit" class="btn btn-outline-primary">Загрузить</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Секция комментария -->
+  <section class="card mb-4">
+    <div class="card-header">
+      <h2 class="h5 mb-0">Мой комментарий</h2>
+    </div>
+    <div class="card-body">
+      <div id="comment-error" class="alert alert-danger d-none" role="alert"></div>
+      <div id="comment-success" class="alert alert-success d-none" role="alert"></div>
+
+      <form id="comment-form" novalidate>
+        <div class="mb-3">
+          <label for="comment-text" class="form-label">Текст комментария <span class="text-danger">*</span></label>
+          <textarea id="comment-text" class="form-control" rows="3" required></textarea>
+          <div class="invalid-feedback">Введите текст комментария</div>
+        </div>
+        <button type="submit" id="comment-submit" class="btn btn-outline-primary">Добавить комментарий</button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/product-edit.js"></script>
+</body>
+</html>

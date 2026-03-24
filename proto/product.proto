@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package com.sscorp.choice.choice;
+
+option java_package = "com.sscorp.choice.choice.protobuf";
+option java_outer_classname = "ProductProto";
+option go_package = "choice/generated/productpb";
+
+import "google/protobuf/timestamp.proto";
+
+service ProductService {
+  rpc CreateProduct (ProductCreateRequest) returns (ProductCreateResponse);
+  rpc CreateComment (CommentCreateRequest) returns (CommentCreateResponse);
+}
+
+message ProductCreateRequest {
+  string code = 1;
+  string name = 2;
+  float rate = 3;
+  bool is_moderated = 4;
+}
+
+message ProductCreateResponse {
+  int32 id = 1;
+  string code = 2;
+  string name = 3;
+  float rate = 4;
+  int32 last_sync_at = 5;
+  bool is_moderated = 6;
+}
+
+message CommentCreateRequest {
+  uint32 product_id = 1;
+  uint32 user_id = 2;
+  string comment = 3;
+}
+
+message CommentCreateResponse {
+  uint32 id = 1;
+  uint32 product_id = 2;
+  uint32 user_id = 3;
+  string comment = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
